@@ -1,0 +1,12 @@
+{
+  "phase": "E2",
+  "seeds": [42],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true, "batch_size": 32, "label_smoothing": 0.3, "dropout": 0.4},
+  "axes": {
+    "enc_layers": [1, 2, 3],
+    "dec_layers": [1, 2],
+    "residual": [false, true],
+    "lr": [3e-3, 2e-3],
+    "output_layer": ["linear", "luong_tanh"]
+  }
+}

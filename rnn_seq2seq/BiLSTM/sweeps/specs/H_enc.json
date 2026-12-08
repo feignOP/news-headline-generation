@@ -1,0 +1,9 @@
+{
+  "phase": "H_enc",
+  "seeds": [42, 43, 44],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true, "batch_size": 32, "label_smoothing": 0.3, "dropout": 0.4,
+           "enc_layers": 1, "dec_layers": 2, "residual": true, "lr": 0.003, "output_layer": "luong_tanh"},
+  "configs": [
+    {"name": "lstm_final", "set": {"encoder_type": "lstm"}}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "H_team",
+  "seeds": [42],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true, "enc_out_dim": 256,
+           "early_stop_metric": "val_loss", "min_epochs": 0, "stop_needs_loss_plateau": false},
+  "configs": [
+    {"name": "team_lstm256", "set": {"encoder_type": "lstm"}},
+    {"name": "team_bilstm128x2", "set": {"encoder_type": "bilstm"}}
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "phase": "E1",
+  "seeds": [
+    42
+  ],
+  "base": {
+    "emb_scale": 13.0,
+    "sos_eos_to_median": true
+  },
+  "configs": [
+    {
+      "name": "E_lr0.002_bs16_ls0.4_do0.4",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.002_bs16_ls0.4_do0.5",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.002_bs32_ls0.4_do0.4",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.002_bs32_ls0.4_do0.5",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.002_bs64_ls0.4_do0.4",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.002_bs64_ls0.4_do0.5",
+      "set": {
+        "lr": 0.002,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.003_bs16_ls0.4_do0.4",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.003_bs16_ls0.4_do0.5",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.003_bs32_ls0.4_do0.4",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.003_bs32_ls0.4_do0.5",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.003_bs64_ls0.4_do0.4",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.003_bs64_ls0.4_do0.5",
+      "set": {
+        "lr": 0.003,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.005_bs16_ls0.4_do0.4",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.005_bs16_ls0.4_do0.5",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 16,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.005_bs32_ls0.4_do0.4",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.005_bs32_ls0.4_do0.5",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 32,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    },
+    {
+      "name": "E_lr0.005_bs64_ls0.4_do0.4",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.4
+      }
+    },
+    {
+      "name": "E_lr0.005_bs64_ls0.4_do0.5",
+      "set": {
+        "lr": 0.005,
+        "batch_size": 64,
+        "label_smoothing": 0.4,
+        "dropout": 0.5
+      }
+    }
+  ]
+}

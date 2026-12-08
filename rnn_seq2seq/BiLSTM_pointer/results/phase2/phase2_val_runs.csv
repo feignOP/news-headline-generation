@@ -1,0 +1,10 @@
+system,run,seed,chrF,BLEU,BERTScore_F1,pct_adjacent_repeat,pct_content_repeat,rare_recall,n_rare,oov_recall,n_oov,mean_p_gen,pct_copied
+original,E_enc1_dec2_resTrue_lr0.003_outluong_tanh_s42,42,22.12,3.12,0.8661,0.0,29.7,0.8,1387,0.0,694,,
+original,E_enc1_dec2_resTrue_lr0.003_outluong_tanh_s43,43,22.93,3.57,0.8674,0.0,33.1,1.4,1387,0.0,694,,
+original,E_enc1_dec2_resTrue_lr0.003_outluong_tanh_s44,44,22.41,3.28,0.8673,0.0,30.2,1.4,1387,0.0,694,,
+pointer,ptr_s42,42,37.71,10.43,0.8899,0.0,27.2,47.2,1387,46.8,694,0.6418,66.6
+pointer,ptr_s43,43,36.95,10.11,0.8889,0.0,25.2,45.3,1387,43.4,694,0.578,69.1
+pointer,ptr_s44,44,36.55,10.11,0.8886,0.0,25.0,46.8,1387,43.5,694,0.5998,70.2
+pointer+coverage,cov_s42,42,37.23,9.99,0.8888,0.0,17.6,47.3,1387,45.1,694,0.6056,74.3
+pointer+coverage,cov_s43,43,37.91,10.74,0.8896,0.0,13.7,49.6,1387,47.4,694,0.5935,78.1
+pointer+coverage,cov_s44,44,38.19,10.7,0.8901,0.1,12.8,49.9,1387,48.3,694,0.6101,77.1

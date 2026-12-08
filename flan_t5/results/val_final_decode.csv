@@ -1,0 +1,9 @@
+run,method,model,setting,seed,trainable_params,split,decoding,n,selected_epoch,val_loss,BERTScore_F1,BLEU,chrF,BERTScore_F1_clean,BLEU_clean,chrF_clean,minutes
+ft_base_lr1e-4_s42,full_ft,base,ft_base_lr1e-4,42,247577856,val,greedy,1000,,,0.9171,22.76,50.38,0.915,24.31,50.39,
+ft_base_lr1e-4_s42,full_ft,base,ft_base_lr1e-4,42,247577856,val,beam4,1000,,,0.9183,23.48,51.76,0.9164,25.17,51.77,
+head_L1_w256_relu_s42,head,base,head_L1_w256_relu,42,394240,val,greedy,1000,,,0.9041,16.38,44.11,0.9016,17.89,44.12,
+head_L1_w256_relu_s42,head,base,head_L1_w256_relu,42,394240,val,beam4,1000,,,0.9072,17.55,47.91,0.9048,18.79,47.91,
+lora_base_r16_all_lr5e-4_s42,lora,base,lora_base_r16_all_lr5e-4,42,6782976,val,greedy,1000,,,0.9166,22.89,49.6,0.9144,24.23,49.6,
+lora_base_r16_all_lr5e-4_s42,lora,base,lora_base_r16_all_lr5e-4,42,6782976,val,beam4,1000,,,0.9175,23.47,50.74,0.9157,25.08,50.74,
+lora_large_r16_all_lr5e-4_s42,lora,large,lora_large_r16_all_lr5e-4,42,18284544,val,greedy,1000,,,0.921,24.2,52.61,0.9191,25.96,52.62,
+lora_large_r16_all_lr5e-4_s42,lora,large,lora_large_r16_all_lr5e-4,42,18284544,val,beam4,1000,,,0.9223,25.19,53.55,0.9205,27.03,53.56,

@@ -1,0 +1,34 @@
+{
+  "A1": {
+    "trainable": 6837753,
+    "frozen": 15571200
+  },
+  "A2": {
+    "trainable": 7671289,
+    "frozen": 15571200
+  },
+  "A3": {
+    "trainable": 8088057,
+    "frozen": 15571200
+  },
+  "A4": {
+    "trainable": 7563769,
+    "frozen": 15571200
+  },
+  "A5": {
+    "trainable": 6838822,
+    "frozen": 15571200
+  },
+  "A6": {
+    "trainable": 7672358,
+    "frozen": 15571200
+  },
+  "A7": {
+    "trainable": 8089126,
+    "frozen": 15571200
+  },
+  "A8": {
+    "trainable": 7564838,
+    "frozen": 15571200
+  }
+}

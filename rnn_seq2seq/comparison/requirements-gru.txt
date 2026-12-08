@@ -1,0 +1,5 @@
+# Separate environment for the TensorFlow port of the GRU model (comparison/gru/).
+# TF 2.16+ is needed (Keras 3).
+tensorflow>=2.16
+numpy
+pandas

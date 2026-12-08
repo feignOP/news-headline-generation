@@ -1,0 +1,2 @@
+system,run,seed,data,chrF,BLEU,BERTScore_F1,BERTScore_P,BERTScore_R,pct_adjacent_repeat,pct_content_repeat,rare_recall,n_rare,oov_recall,n_oov,mean_p_gen,pct_copied
+FastText best + pointer + coverage,cov_big_s42,42,86k,42.72,15.75,0.9083,0.9111,0.9058,0.0,10.4,54.4,4055,52.4,1931,0.5862,74.3

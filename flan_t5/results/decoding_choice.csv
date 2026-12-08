@@ -1,0 +1,5 @@
+finalist,val_greedy,val_beam4,chosen
+ft_base_lr1e-4,0.9171,0.9183,beam4
+head_L1_w256_relu,0.9041,0.9072,beam4
+lora_base_r16_all_lr5e-4,0.9166,0.9175,beam4
+lora_large_r16_all_lr5e-4,0.921,0.9223,beam4

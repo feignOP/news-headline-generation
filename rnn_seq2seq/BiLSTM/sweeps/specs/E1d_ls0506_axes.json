@@ -1,0 +1,11 @@
+{
+  "phase": "E1",
+  "seeds": [42],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true},
+  "axes": {
+    "lr": [2e-3, 3e-3, 5e-3],
+    "batch_size": [16, 32, 64],
+    "label_smoothing": [0.5, 0.6],
+    "dropout": [0.4, 0.5]
+  }
+}

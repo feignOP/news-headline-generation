@@ -1,0 +1,8 @@
+{
+  "phase": "B",
+  "seeds": [42, 43, 44],
+  "base": {},
+  "configs": [
+    {"name": "baseline", "set": {}}
+  ]
+}

@@ -1,0 +1,6 @@
+system,chrF,BLEU,BERTScore_F1,pct_adjacent_repeat,pct_content_repeat,mean_p_gen,pct_copied,rare_recall,oov_recall,chrF_sd,BLEU_sd,BERTScore_F1_sd
+GloVe winner,17.4667,0.4667,0.843,24.7333,49.2,,,0.3,0.0,0.2055,0.0833,0.0002
+FastText best,22.24,3.08,0.8661,19.2333,41.1667,,,1.3667,0.0,0.2587,0.2858,0.0005
+FastText best + fix,22.44,3.1567,0.8666,0.0,31.3333,,,1.4667,0.0,0.2364,0.2686,0.0008
+FastText best + pointer,37.05,9.6733,0.89,0.0,26.0667,0.6046,68.8333,48.8333,45.0333,0.5237,0.1365,0.0003
+FastText best + pointer + coverage,37.6233,9.6933,0.8905,0.0,14.3333,0.6013,77.0667,50.6667,48.3667,0.1901,0.3027,0.0007

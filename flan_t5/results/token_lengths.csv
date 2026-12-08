@@ -1,0 +1,6 @@
+what,n,p50,p95,p99,max,limit,share_over_limit_%
+"article (raw text, no </s>)",9000,85,105,116,146,,
+train prompt + </s>,9000,95,115,126,156,512,0.0
+headline + </s>,9000,15,22,26,33,32,0.022
+"5-shot prompt + </s> (random, val subset)",1000,627,679,701,735,1024,0.0
+"5-shot prompt + </s> (tfidf, val subset)",1000,616,716,759,802,1024,0.0

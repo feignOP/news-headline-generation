@@ -1,0 +1,10 @@
+{
+  "phase": "C",
+  "seeds": [43, 44],
+  "base": {},
+  "configs": [
+    {"name": "C11_emb_scale9.5",      "set": {"emb_scale": 9.5}},
+    {"name": "C11_emb_scale13",       "set": {"emb_scale": 13.0}},
+    {"name": "C11_emb_scale13_eos",   "set": {"emb_scale": 13.0, "sos_eos_to_median": true}}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "phase": "D",
+  "seeds": [43, 44],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true},
+  "configs": [
+    {"name": "C1_adamw_lr3e-3",           "set": {"optimizer": "adamw", "weight_decay": 0.01, "lr": 3e-3}},
+    {"name": "C1_adam_lr3e-3",            "set": {"lr": 3e-3}},
+    {"name": "C1_adagrad_lr0.05",         "set": {"optimizer": "adagrad", "lr": 0.05}},
+    {"name": "C6_batch32",                "set": {"batch_size": 32}},
+    {"name": "C9_label_smoothing0.1",     "set": {"label_smoothing": 0.1}},
+    {"name": "D_lr3e-3_bs32",             "set": {"lr": 3e-3, "batch_size": 32}},
+    {"name": "D_lr3e-3_ls0.1",            "set": {"lr": 3e-3, "label_smoothing": 0.1}},
+    {"name": "D_lr3e-3_bs32_ls0.1",       "set": {"lr": 3e-3, "batch_size": 32, "label_smoothing": 0.1}}
+  ]
+}

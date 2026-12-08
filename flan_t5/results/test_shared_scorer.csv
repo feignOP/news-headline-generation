@@ -1,0 +1,5 @@
+finalist,BERTScore_F1,BLEU,chrF,BLEU_lc,chrF_lc
+lora_large_r16_all_lr5e-4,0.9312,23.64,53.14,24.67,54.06
+ft_base_lr1e-4,0.9282,22.19,51.59,23.01,52.46
+lora_base_r16_all_lr5e-4,0.9275,22.39,50.99,23.28,51.89
+head_L1_w256_relu,0.9165,16.13,46.73,16.87,47.77

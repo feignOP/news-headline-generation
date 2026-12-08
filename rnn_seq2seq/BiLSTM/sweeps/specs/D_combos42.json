@@ -1,0 +1,10 @@
+{
+  "phase": "D",
+  "seeds": [42],
+  "base": {"emb_scale": 13.0, "sos_eos_to_median": true},
+  "configs": [
+    {"name": "D_lr3e-3_bs32",             "set": {"lr": 3e-3, "batch_size": 32}},
+    {"name": "D_lr3e-3_ls0.1",            "set": {"lr": 3e-3, "label_smoothing": 0.1}},
+    {"name": "D_lr3e-3_bs32_ls0.1",       "set": {"lr": 3e-3, "batch_size": 32, "label_smoothing": 0.1}}
+  ]
+}

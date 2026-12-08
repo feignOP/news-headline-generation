@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+
+# Large files: weights live on the Hugging Face Hub, not in git
+*.pt
+*.bin
+*.safetensors
+*.npy
+*.npz
+*.zip
+
+# Training outputs
+rnn_seq2seq/BiLSTM_pointer/runs/
+rnn_seq2seq/BiLSTM/runs/
+rnn_seq2seq/comparison/*/runs/
+rnn_seq2seq/comparison/preds/
+rnn_seq2seq/embeddings/raw/
+flan_t5/runs/
+flan_t5/cache/
+flan_t5/hf_cache/
+flan_t5/.cache/
+*.log
+
+# Hugging Face upload staging folders
+hf_upload/
+
+# Article text is not redistributed: rebuild it with data/make_split.py
+data/*.csv
+!data/split_ids.csv
+rnn_seq2seq/data/*.csv

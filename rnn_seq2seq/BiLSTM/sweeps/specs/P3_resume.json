@@ -1,0 +1,9 @@
+{
+  "phase": "P3_resume",
+  "seeds": [42],
+  "base": {"max_epochs": 3},
+  "configs": [
+    {"name": "first", "set": {}},
+    {"name": "second", "set": {"dropout": 0.2}}
+  ]
+}

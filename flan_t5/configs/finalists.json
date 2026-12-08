@@ -1,0 +1,22 @@
+[
+ {
+  "name": "head_L1_w256_relu",
+  "sbatch": "cluster/head_final.sbatch",
+  "args": "head/train_head.py --cache {cache} --layers 1 --width 256 --act relu --decode --seed {seed} --runs-dir runs/final --results results/val_final.csv"
+ },
+ {
+  "name": "lora_large_r16_all",
+  "sbatch": "cluster/seq2seq_large.sbatch",
+  "args": "train/train_seq2seq.py --model large --method lora --r 16 --targets all --lr 5e-4 --epochs 10 --seed {seed} --runs-dir runs/final --results results/val_final.csv"
+ },
+ {
+  "name": "lora_base_r16_all",
+  "sbatch": "cluster/seq2seq.sbatch",
+  "args": "train/train_seq2seq.py --model base --method lora --r 16 --targets all --lr 5e-4 --epochs 10 --seed {seed} --runs-dir runs/final --results results/val_final.csv"
+ },
+ {
+  "name": "ft_base_lr1e-4",
+  "sbatch": "cluster/seq2seq.sbatch",
+  "args": "train/train_seq2seq.py --model base --method full --lr 1e-4 --epochs 10 --seed {seed} --runs-dir runs/final --results results/val_final.csv"
+ }
+]

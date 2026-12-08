@@ -1,0 +1,18 @@
+{
+  "split": "val",
+  "data": "data",
+  "n": 1000,
+  "BLEU": 3.12,
+  "chrF": 22.12,
+  "BLEU_lc": 3.23,
+  "chrF_lc": 22.95,
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "BLEU_lc": "nrefs:1|case:lc|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrF_lc": "nrefs:1|case:lc|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "BERTScore_P": 0.8714,
+  "BERTScore_R": 0.8611,
+  "BERTScore_F1": 0.8661
+}

@@ -1,0 +1,4 @@
+system,chrF,BLEU,BERTScore_F1,pct_adjacent_repeat,pct_content_repeat,mean_p_gen,pct_copied,rare_recall,oov_recall,chrF_sd,BLEU_sd,BERTScore_F1_sd
+original,22.4867,3.3233,0.8669,0.0,31.0,,,1.2,0.0,0.4104,0.2281,0.0007
+pointer,37.07,10.2167,0.8891,0.0,25.8,0.6065,68.6333,46.4333,44.5667,0.5892,0.1848,0.0007
+pointer+coverage,37.7767,10.4767,0.8895,0.0333,14.7,0.6031,76.5,48.9333,46.9333,0.4937,0.4219,0.0007

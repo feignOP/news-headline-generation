@@ -1,0 +1,14 @@
+{
+ "1. pointer checkpoint loads into the coverage model, w_cov initialised to 0": true,
+ "1b. a non-pointer checkpoint is refused (p_gen missing)": true,
+ "2a. toy: coverage loss 0 at step 0, 1 each time a position is attended again": true,
+ "2b. toy: spread attention repeated -> 1.0, new position -> 0": true,
+ "2c. real batch: coverage loss is exactly 0 at step 0": true,
+ "3a. w_cov=0: log P and attention identical to the pointer model (torch.equal)": true,
+ "3b. cov_lambda=0: loss identical; cov_lambda=1 adds exactly the coverage loss": true,
+ "3c. w_cov=0: greedy decodes identical to the pointer model (100 val)": true,
+ "3c. w_cov=0: beam10 lp0.6 norep noadj decodes identical to the pointer model (100 val)": true,
+ "4. gradient reaches w_cov": true,
+ "5a. w_cov != 0: beam width 1 == greedy (coverage carried through the beam)": true,
+ "5b. w_cov != 0 changes the decodes (coverage is used when decoding)": true
+}
