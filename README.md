@@ -155,6 +155,13 @@ Team project by **Anand Mathew**, **Ihina Mahajan** and **Tikul Bhatt**.
 - **Anand Mathew** built the BiLSTM study, the pointer-generator and coverage, the controlled
   comparison (including the re-runs of both teammates' models under one decoder) and the Flan-T5 study.
 
+## How this was built
+
+The code for my parts of the project was written with an AI coding assistant (Claude Code), working from
+my instructions. The research is my own: choosing the models, embeddings and metrics, designing the
+experiments (the tuning phases, multi-seed runs, checkpoint rule, the controlled encoder comparison and
+the Flan-T5 screening), and analysing and interpreting every result reported here.
+
 ## License
 
 [MIT](LICENSE). The Inshorts articles belong to their publishers and are not redistributed here.
