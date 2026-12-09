@@ -9,7 +9,8 @@ This repository compares two ways of doing that on the same 1,000 test articles:
 - **Flan-T5** (`flan_t5/`): prompting, a head-only adapter, LoRA and full fine-tuning across three
   model sizes, 64 configurations screened on validation.
 
-[![BiLSTM model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BiLSTM%20pointer--generator-yellow)](https://huggingface.co/feignOP/news-headline-bilstm-pointer)
+[![BiLSTM 86k model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BiLSTM%20pointer--generator%20(86k)-yellow)](https://huggingface.co/feignOP/news-headline-bilstm-pointer)
+[![BiLSTM 8k model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BiLSTM%20pointer--generator%20(8k)-yellow)](https://huggingface.co/feignOP/news-headline-bilstm-pointer-8k)
 [![Flan-T5 model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-Flan--T5--large%20LoRA-yellow)](https://huggingface.co/feignOP/flan-t5-large-news-headlines-lora)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -24,16 +25,16 @@ others are seed 42.
 
 | Model | Trainable params | BERTScore F1 | BLEU | chrF |
 |---|---:|---:|---:|---:|
-| BiLSTM, GloVe 100-d | 13.1M | 0.8456 | 0.5 | 17.5 |
-| BiLSTM, FastText 300-d (frozen) | 7.6M | 0.8736 | 3.2 | 22.4 |
+| BiLSTM, GloVe 100-d | 13.1M | 0.846 | 0.5 | 17.5 |
+| BiLSTM, FastText 300-d (frozen) | 7.6M | 0.874 | 3.2 | 22.4 |
 | &nbsp;&nbsp;+ pointer-generator | 7.6M | 0.8959 | 9.7 | 37.1 |
 | &nbsp;&nbsp;+ pointer-generator + coverage | 7.6M | 0.8960 | 9.7 | 37.6 |
-| RNN + pointer (Ihina Mahajan's recipe) | 9.4M | 0.8989 | 11.8 | 37.2 |
-| GRU + pointer (Tikul Bhatt's model) | 5.2M | 0.8934 | 10.2 | 36.3 |
-| Flan-T5-base, head only | 0.39M | 0.9165 | 16.1 | 46.7 |
+| RNN + pointer (Ihina Mahajan's recipe) | 9.4M | 0.899 | 11.8 | 37.2 |
+| GRU + pointer (Tikul Bhatt's model) | 5.2M | 0.893 | 10.2 | 36.3 |
+| Flan-T5-base, head only | 0.39M | 0.917 | 16.1 | 46.7 |
 | Flan-T5-base, LoRA r 16 | 6.8M | 0.9275 | 22.4 | 51.0 |
 | Flan-T5-base, full fine-tuning | 247.6M | 0.9282 | 22.2 | 51.6 |
-| **Flan-T5-large, LoRA r 16** | 18.3M | **0.9312** | **23.6** | **53.1** |
+| **Flan-T5-large, LoRA r 16** | 18.3M | **0.931** | **23.6** | **53.1** |
 
 ### One test article, every model
 
@@ -56,6 +57,22 @@ a plausible film. The pointer lets it lift *Bengaluru* and *Baahubali* straight 
 coverage stops it from attending to the same words twice. Flan-T5 brings enough language knowledge to
 write a fluent headline that gets the facts right.
 
+### Training on 10x more data
+
+The shared split uses 10,000 of the 107,891 clean articles. The same BiLSTM pointer-generator with
+coverage, trained on an 80/10/10 split of all of them (86,312 training articles,
+[`data/make_split_86k.py`](data/make_split_86k.py)), scores this on its 10,790 held-out test articles:
+
+| Training articles | Test articles | Trainable params | BERTScore F1 | BLEU | chrF |
+|---:|---:|---:|---:|---:|---:|
+| 8,000 | 1,000 (shared split) | 7.6M | 0.896 | 9.7 | 37.6 |
+| 86,312 | 10,790 (86k split) | 16.2M | 0.908 | 15.8 | 42.7 |
+
+The two test sets are random draws from the same pool, so the rows are comparable in kind but not paired.
+The 1,000 shared test articles are inside the 86k training split, which is why this model is not in the
+table above. Ten times the data adds about 5 chrF and 6 BLEU points, and the RNN still stays well behind
+Flan-T5-large with LoRA trained on 8,000 articles (53.1 chrF).
+
 ## What we found
 
 - **Pretraining is worth more than anything we did to the RNN.** Flan-T5-large with LoRA trains 18M
@@ -63,12 +80,14 @@ write a fluent headline that gets the facts right.
 - **The pointer-generator is the biggest single gain for an RNN.** It lifts chrF by about 15 points and
   triples BLEU, and the share of rare or out-of-vocabulary reference words that appear in the output goes
   from about 1% to about 50%. The gain holds for every encoder type in the controlled study.
+- **More data helps the RNN, but pretraining helps more.** Training on 86k articles instead of 8k lifts
+  chrF from 37.6 to 42.7, still 10 points short of Flan-T5 trained on 8k.
 - **Coverage fixes repetition, not accuracy.** Content words repeated within a headline drop from 26% to
   14%; the scores barely move.
 - **FastText beats GloVe for this data.** Cased text, Moses tokenization and subword vectors give every
   vocabulary word a real vector, including Indian names that GloVe has never seen: +5 chrF.
 - **With the recipe held fixed, LSTM ≥ GRU > RNN.** The BiLSTM's edge over a unidirectional LSTM is
-  small (0.8955 vs. 0.8949 BERTScore with pointer). A well-tuned simple RNN with a pointer (Ihina's
+  small (0.896 vs. 0.895 BERTScore with pointer). A well-tuned simple RNN with a pointer (Ihina's
   recipe) still matches them, so the training recipe matters as much as the cell type.
 - **LoRA matches full fine-tuning** on Flan-T5-base (0.9275 vs. 0.9282 BERTScore) with 36x fewer trainable weights,
   and LoRA on the large model beats full fine-tuning on base.
@@ -88,9 +107,9 @@ cd news-headline-generation
 cd flan_t5 && pip install -r requirements.txt
 python generate.py "A theatre in Bengaluru on Friday played the second half of 'Baahubali: The Conclusion' first. ..."
 
-# BiLSTM pointer-generator with coverage
+# BiLSTM pointer-generator with coverage, trained on 86k articles (add --model 8k for the 8k one)
 cd ../rnn_seq2seq && pip install -r requirements.txt
-python scripts/download_assets.py     # checkpoint + FastText matrices from the Hub (about 150 MB)
+python scripts/download_assets.py     # checkpoint + FastText matrices from the Hub (about 470 MB)
 python generate.py "A theatre in Bengaluru on Friday played the second half of 'Baahubali: The Conclusion' first. ..."
 ```
 
@@ -98,7 +117,7 @@ python generate.py "A theatre in Bengaluru on Friday played the second half of '
 
 | Path | Contents |
 |---|---|
-| `data/` | `make_split.py` (builds the 8,000 / 1,000 / 1,000 split from the Hub), `split_ids.csv` |
+| `data/` | `make_split.py` (the shared 8,000 / 1,000 / 1,000 split), `make_split_86k.py` (all 107,891 articles), `split_ids.csv` |
 | `rnn_seq2seq/` | BiLSTM study, pointer-generator and coverage, controlled encoder comparison |
 | `rnn_seq2seq/BiLSTM/` | the BiLSTM encoder-decoder and its tuning study (grid search, decoding study) |
 | `rnn_seq2seq/BiLSTM_pointer/` | the same model with pointer-generator and coverage; the final model |

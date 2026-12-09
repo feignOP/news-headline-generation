@@ -20,31 +20,31 @@ Test set, 1,000 articles, beam search (4 beams), seed 42:
 
 | Finalist | Trainable params | BERTScore F1 | BLEU | chrF |
 |---|---:|---:|---:|---:|
-| **LoRA, Flan-T5-large** (r 16, all linear layers) | 18.3M | **0.9237** | **25.88** | **54.34** |
-| Full fine-tuning, Flan-T5-base | 247.6M | 0.9207 | 24.12 | 52.71 |
-| LoRA, Flan-T5-base (r 16, all linear layers) | 6.8M | 0.9202 | 24.54 | 52.14 |
-| Head-only, Flan-T5-base (1 layer, width 256, ReLU) | 0.39M | 0.9079 | 17.65 | 47.96 |
+| **LoRA, Flan-T5-large** (r 16, all linear layers) | 18.3M | **0.924** | **25.88** | **54.34** |
+| Full fine-tuning, Flan-T5-base | 247.6M | 0.921 | 24.12 | 52.71 |
+| LoRA, Flan-T5-base (r 16, all linear layers) | 6.8M | 0.920 | 24.54 | 52.14 |
+| Head-only, Flan-T5-base (1 layer, width 256, ReLU) | 0.39M | 0.908 | 17.65 | 47.96 |
 
 ![Test BERTScore against trainable parameters](results/figures/test_vs_params.png)
 
 Main findings:
 
 - **LoRA matches full fine-tuning with 36x fewer trainable weights.** On the same backbone (base), LoRA scores
-  0.9202 against 0.9207 for full fine-tuning, while training 6.8M weights instead of 247.6M.
+  0.920 against 0.921 for full fine-tuning, while training 6.8M weights instead of 247.6M.
 - **The best model is a bigger model with LoRA, not a fully fine-tuned smaller one.** LoRA on large trains 13x
   fewer weights than full fine-tuning on base and scores higher on every metric.
 - **Training only the output side helps, but not much.** The head-only model has a frozen encoder and decoder,
-  so it cannot change what the decoder attends to. On validation it moved BERTScore from 0.8994 (zero-shot
-  base) to 0.9041, against 0.9164 for full fine-tuning. In the test examples, its headlines often copy the article's opening.
+  so it cannot change what the decoder attends to. On validation it moved BERTScore from 0.899 (zero-shot
+  base) to 0.904, against 0.916 for full fine-tuning. In the test examples, its headlines often copy the article's opening.
 - **Few-shot examples do not help Flan-T5 here.** Across all three sizes, adding 1, 3 or 5 examples (random
   or TF-IDF nearest neighbours) never raises validation BERTScore by more than 0.001, and can lower it by up to
   0.004. Model size matters far more.
 - **Every Flan-T5 finalist beats the RNN models trained from scratch.** The best of those, a BiLSTM
-  pointer-generator with coverage ([`../rnn_seq2seq`](../rnn_seq2seq)), reaches 0.8960 test BERTScore on the
-  cased reference; the weakest Flan-T5 finalist (head-only) reaches 0.9165 on the same reference
+  pointer-generator with coverage ([`../rnn_seq2seq`](../rnn_seq2seq)), reaches 0.896 test BERTScore on the
+  cased reference; the weakest Flan-T5 finalist (head-only) reaches 0.917 on the same reference
   ([`results/test_shared_scorer.csv`](results/test_shared_scorer.csv)).
 - **Beam search (4 beams, no repeated trigrams) beat greedy decoding for every finalist** on validation, by
-  +0.0009 to +0.0031 BERTScore.
+  +0.001 to +0.003 BERTScore.
 
 ### Screening (validation)
 
@@ -53,10 +53,10 @@ The best of each (greedy decoding on the 1,000 validation articles):
 
 | Method | Best configuration | Params | BERTScore F1 |
 |---|---|---:|---:|
-| Prompting | large, 3-shot TF-IDF examples | 0 | 0.9025 |
-| Head-only | base, 1 layer, width 256, ReLU | 0.39M | 0.9041 |
-| LoRA | large, r 16, all linear layers | 18.3M | 0.9224 |
-| Full fine-tuning | base, lr 1e-4 | 247.6M | 0.9164 |
+| Prompting | large, 3-shot TF-IDF examples | 0 | 0.903 |
+| Head-only | base, 1 layer, width 256, ReLU | 0.39M | 0.904 |
+| LoRA | large, r 16, all linear layers | 18.3M | 0.922 |
+| Full fine-tuning | base, lr 1e-4 | 247.6M | 0.916 |
 
 ![Head-only grid](results/figures/head_grid.png)
 
@@ -129,7 +129,7 @@ BLEU and chrF alongside it. Every run is scored twice:
 ## Limitations
 
 - **One seed per finalist, so there are no error bars.** The gap between full fine-tuning and LoRA on base
-  (0.0005 BERTScore) is too small to call a winner. The ordering of large LoRA over both base models (+0.003)
+  (less than 0.001 BERTScore) is too small to call a winner. The ordering of large LoRA over both base models (+0.003)
   is more likely to hold, but it has not been checked on other seeds.
 - **Validation is used twice.** The validation split has 1,000 articles, so the same set picks the checkpoint
   and the decoding strategy. That makes validation scores slightly optimistic. Test scores are unaffected.

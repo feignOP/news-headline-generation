@@ -1,0 +1,295 @@
+{
+  "fasttext": "crawl-300d-2M-subword.bin",
+  "fasttext_args": {
+    "minn": 4,
+    "maxn": 4,
+    "bucket": 2000000,
+    "dim": 300
+  },
+  "library": "fasttext (official)",
+  "specials": "<SOS>/<EOS> = '</s>', <UNK> = mean word vector",
+  "splits_counted": [
+    "train",
+    "val"
+  ],
+  "src": {
+    "vocab_size": 121263,
+    "vocab_types_%": {
+      "word": 82.42,
+      "recased": 0.74,
+      "subword": 16.84
+    },
+    "vocab_types": {
+      "word": 99939,
+      "recased": 903,
+      "subword": 20417
+    },
+    "train": {
+      "tokens": 5829673,
+      "word_%": 99.45,
+      "recased_%": 0.02,
+      "subword_%": 0.52,
+      "unk_%": 0.0
+    },
+    "val": {
+      "tokens": 728994,
+      "word_%": 98.67,
+      "recased_%": 0.01,
+      "subword_%": 0.18,
+      "unk_%": 1.14
+    },
+    "top_subword_words": [
+      "COVID-19(454)",
+      "Kovind(130)",
+      "Ambani-led(109)",
+      "Musk-led(105)",
+      "Pakistan-occupied(74)",
+      "Honeypreet(70)",
+      "Doklam(56)",
+      "Inshorts(53)",
+      "Satyendar(51)",
+      "Navnirman(50)",
+      "bull-taming(48)",
+      "Himanta(44)",
+      "Mahanagara(44)",
+      "Swayamsevak(41)",
+      "Yuzvendra(39)",
+      "Shaktikanta(35)",
+      "Ex-India(35)",
+      "imVkohli(35)",
+      "Chhillar(34)",
+      "Gurugram-based(33)",
+      "Gajapathi(32)",
+      "SocialCops(31)",
+      "FY25(29)",
+      "cab-hailing(28)",
+      "Shubman(27)",
+      "0-litre(27)",
+      "Cab-hailing(26)",
+      "Barala(26)",
+      "Rajyavardhan(26)",
+      "Vasupal(25)"
+    ],
+    "nearest_neighbours": {
+      "India": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "Pakistan (0.76)",
+          "Delhi (0.76)",
+          "Mumbai (0.74)",
+          "lndia (0.74)",
+          "Bangalore (0.73)",
+          "Bangladesh (0.72)",
+          "Gujarat (0.72)",
+          "Nepal (0.72)",
+          "Kerala (0.71)",
+          "India-- (0.70)"
+        ]
+      },
+      "profit": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "profits (0.87)",
+          "profiting (0.70)",
+          "profitable (0.68)",
+          "profitability (0.68)",
+          "Profit (0.67)",
+          "revenue (0.67)",
+          "profit-making (0.66)",
+          "profit-earning (0.64)",
+          "earnings (0.64)",
+          "Profits (0.64)"
+        ]
+      },
+      "minister": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "ministers (0.79)",
+          "ministry (0.77)",
+          "Minister (0.75)",
+          "ex-minister (0.70)",
+          "pastor (0.69)",
+          "under-secretary (0.67)",
+          "ministerial (0.66)",
+          "clergyman (0.64)",
+          "preacher (0.63)",
+          "secretary (0.63)"
+        ]
+      },
+      "demonetisation": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "DeMonetisation (1.00)",
+          "demonetization (0.90)",
+          "Demonetisation (0.86)",
+          "Remonetisation (0.71)",
+          "remonetisation (0.71)",
+          "Post-demonetisation (0.70)",
+          "post-demonetisation (0.70)",
+          "demonetise (0.69)",
+          "demonetising (0.65)",
+          "BlackMoney (0.58)"
+        ]
+      },
+      "Flipkart": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "Snapdeal (0.88)",
+          "Snapdeal.com (0.80)",
+          "flipkart (0.80)",
+          "snapdeal (0.77)",
+          "Paytm (0.76)",
+          "Myntra (0.73)",
+          "Amazon.in (0.73)",
+          "Jabong (0.73)",
+          "Indiaplaza (0.72)",
+          "Infibeam (0.72)"
+        ]
+      },
+      "Aadhaar": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "Aadhar (0.89)",
+          "Aadhaar-based (0.80)",
+          "adhaar (0.80)",
+          "Aadhaar-enabled (0.76)",
+          "UIDAI (0.74)",
+          "MNREGA (0.67)",
+          "eKYC (0.65)",
+          "MGNREGA (0.65)",
+          "e-KYC (0.64)",
+          "NREGA (0.64)"
+        ]
+      },
+      "COVID-19": {
+        "in_vocab": true,
+        "source": "subword",
+        "neighbours": [
+          "COVID (0.86)",
+          "pre-COVID-19 (0.84)",
+          "post-COVID-19 (0.83)",
+          "COVID-related (0.75)",
+          "AI-COVID (0.74)",
+          "128PS (0.72)",
+          "VR820 (0.70)",
+          "350oC (0.70)",
+          "IC814 (0.70)",
+          "mahi7781 (0.70)"
+        ]
+      },
+      "Kohli": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "Dhawan (0.87)",
+          "Gambhir (0.86)",
+          "Pujara (0.82)",
+          "Sehwag (0.82)",
+          "Jadeja (0.81)",
+          "Yuvraj (0.80)",
+          "Dhoni (0.80)",
+          "Tendulkar (0.79)",
+          "Rohit (0.79)",
+          "Harbhajan (0.78)"
+        ]
+      },
+      "Apple": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "Apples (0.68)",
+          "APPLE (0.65)",
+          "apple (0.65)",
+          "Cupertino (0.63)",
+          "Apple-branded (0.63)",
+          "iPhone (0.62)",
+          "tech-giant (0.61)",
+          "Tech-giant (0.61)",
+          "iPhone-maker (0.60)",
+          "non-Apple (0.60)"
+        ]
+      },
+      "apple": {
+        "in_vocab": true,
+        "source": "word",
+        "neighbours": [
+          "apples (0.79)",
+          "pear (0.71)",
+          "Apple (0.65)",
+          "Apples (0.63)",
+          "orchard (0.63)",
+          "peach (0.63)",
+          "fruit (0.62)",
+          "APPLE (0.61)",
+          "banana (0.59)",
+          "cherry (0.59)"
+        ]
+      }
+    }
+  },
+  "tgt": {
+    "vocab_size": 48765,
+    "vocab_types_%": {
+      "word": 90.17,
+      "recased": 0.8,
+      "subword": 9.04
+    },
+    "vocab_types": {
+      "word": 43967,
+      "recased": 388,
+      "subword": 4406
+    },
+    "train": {
+      "tokens": 854899,
+      "word_%": 99.15,
+      "recased_%": 0.06,
+      "subword_%": 0.79,
+      "unk_%": 0.0
+    },
+    "val": {
+      "tokens": 107208,
+      "word_%": 97.06,
+      "recased_%": 0.03,
+      "subword_%": 0.33,
+      "unk_%": 2.59
+    },
+    "top_subword_words": [
+      "COVID-19(321)",
+      "'taka(206)",
+      "'luru(158)",
+      "'khand(112)",
+      "'desh(104)",
+      "Kovind(50)",
+      "'ships(44)",
+      "'gana(37)",
+      "'yana(32)",
+      "Honeypreet(31)",
+      "Doklam(24)",
+      "Inshorts(19)",
+      "Ex-Pak(15)",
+      "Babumoshai(13)",
+      "Bandookbaaz(13)",
+      "Mazumdar-Shaw(13)",
+      "YOTN(13)",
+      "5cr(12)",
+      "Ind-Eng(12)",
+      "Indian-led(11)",
+      "rakshaks(11)",
+      "Rio-bound(11)",
+      "Ockhi(10)",
+      "Himanta(10)",
+      "ChatGPT(10)",
+      "'tnl(10)",
+      "70-yr-old(10)",
+      "Mirza-Hingis(10)",
+      "WC-winning(9)",
+      "IPL-9(9)"
+    ]
+  }
+}

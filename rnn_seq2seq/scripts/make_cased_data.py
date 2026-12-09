@@ -22,7 +22,7 @@ from prepare_data import tokenize_fasttext           # noqa: E402
 ORIG = ROOT.parent                                   # repository root (data/ holds the shared split)
 SOURCES = {
     "data": ORIG / "data",
-    "data_big": ORIG / "models/lstm/bigdata/cluster_bundle/data",
+    "data_big": ORIG / "data_86k",
 }
 COLS = ["id", "content", "headline", "content_clean", "headline_clean"]
 

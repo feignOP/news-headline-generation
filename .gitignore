@@ -36,3 +36,5 @@ hf_upload/
 data/*.csv
 !data/split_ids.csv
 rnn_seq2seq/data/*.csv
+data_86k/
+rnn_seq2seq/data_big/
